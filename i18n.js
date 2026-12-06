@@ -380,7 +380,10 @@
     "Presentes adicionam ou removem slime: chuva, balão, dilúvio, meteoros, buraco negro": "Gifts add or remove slime: rain, balloon, flood, meteors, black hole",
     "Roleta de ferramentas, prisão e MVPs da LIVE no fim de cada rodada": "Tool roulette, jail and LIVE MVPs at the end of each round",
     "Posso comprar de fora do Brasil?": "Can I buy from outside Brazil?",
-    "Sim. Os preços são em reais (BRL) e o checkout do Mercado Pago aceita cartões internacionais Visa, Mastercard e American Express. O seu banco converte o valor para a sua moeda e pode cobrar uma tarifa de compra internacional.": "Yes. Prices are in Brazilian reais (BRL) and the Mercado Pago checkout accepts international Visa, Mastercard and American Express cards. Your bank converts the amount to your currency and may charge a foreign transaction fee.",
+    "Sim. Escolha USD ao lado do preço para pagar em dólar com cartão internacional (checkout seguro da Stripe). Também é possível pagar em reais (BRL) pelo Mercado Pago.": "Yes. Choose USD next to the price to pay in US dollars with any international card (secure checkout by Stripe). You can also pay in Brazilian reais (BRL) via Mercado Pago.",
+    "Pagamento concluído": "Payment completed",
+    "A Stripe confirmou o pagamento. A licença é liberada automaticamente pelo servidor em alguns instantes. Atualize o LipeX Launcher.": "Stripe confirmed your payment. The license is released automatically by the server in a few moments. Refresh the LipeX Launcher.",
+    "O pagamento foi cancelado. Você pode tentar novamente quando quiser.": "The payment was cancelled. You can try again whenever you want.",
   };
 
   const TITLES = {

@@ -1011,6 +1011,16 @@
         text: tr("O Paddle confirmou o checkout. A licença é liberada automaticamente pelo servidor após o webhook de pagamento. Atualize o LipeX Launcher em alguns instantes."),
         type: "success"
       },
+      stripe_success: {
+        title: tr("Pagamento concluído"),
+        text: tr("A Stripe confirmou o pagamento. A licença é liberada automaticamente pelo servidor em alguns instantes. Atualize o LipeX Launcher."),
+        type: "success"
+      },
+      stripe_cancel: {
+        title: tr("Pagamento não concluído"),
+        text: tr("O pagamento foi cancelado. Você pode tentar novamente quando quiser."),
+        type: "error"
+      },
       paddle_pass_success: {
         title: tr("LipeX Pass assinado"),
         text: tr("O Paddle confirmou a assinatura. O acesso aos jogos incluídos será liberado automaticamente no launcher em alguns instantes."),
@@ -1417,8 +1427,12 @@
 
       try {
         const selectedCurrency = window.LipexCurrency?.getCurrency?.() || "BRL";
-        const isPaddle = selectedCurrency === "USD";
-        const checkoutFunction = isPaddle
+        const usdProvider = window.LipexCurrency?.getUsdProvider?.() || "paddle";
+        const isStripe = selectedCurrency === "USD" && usdProvider === "stripe";
+        const isPaddle = selectedCurrency === "USD" && !isStripe;
+        const checkoutFunction = isStripe
+          ? "create-checkout-stripe-prod"
+          : isPaddle
           ? (paddleCheckoutMode() === "production" ? "create-checkout-paddle-prod" : "create-checkout-paddle")
           : "create-checkout-prod";
 

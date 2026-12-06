@@ -4,10 +4,13 @@
   const qs = new URLSearchParams(window.location.search);
   const requestedCurrency = String(qs.get("currency") || "").toUpperCase();
   const requestedLanguage = String(qs.get("lang") || "").toLowerCase();
-  // Venda em USD só quando o Paddle estiver ligado em config.js; senão o site fica só em BRL (Mercado Pago).
-  const usdEnabled = ["sandbox", "production"].includes(String(window.LIPEX_CONFIG?.PADDLE_CHECKOUT_MODE || "").toLowerCase());
+  // Venda em USD pela Stripe (create-checkout-stripe-prod). Desligar: STRIPE_USD_ENABLED = false
+  // (aí o USD só volta se o Paddle estiver ligado em config.js).
+  const STRIPE_USD_ENABLED = true;
+  const usdProvider = STRIPE_USD_ENABLED ? "stripe" : ["sandbox", "production"].includes(String(window.LIPEX_CONFIG?.PADDLE_CHECKOUT_MODE || "").toLowerCase()) ? "paddle" : "";
+  const usdEnabled = Boolean(usdProvider);
   document.documentElement.classList.toggle("usd-off", !usdEnabled);
-  let currentCurrency = !usdEnabled ? "BRL" : requestedCurrency === "USD" ? "USD" : requestedCurrency === "BRL" ? "BRL" : (localStorage.getItem(STORAGE_KEY) === "USD" ? "USD" : "BRL");
+  let currentCurrency = !usdEnabled ? "BRL" : requestedCurrency === "USD" ? "USD" : requestedCurrency === "BRL" ? "BRL" : (localStorage.getItem(STORAGE_KEY) ? (localStorage.getItem(STORAGE_KEY) === "USD" ? "USD" : "BRL") : (String(window.LipexI18n?.getLanguage?.() || "").startsWith("en") ? "USD" : "BRL"));
 
   if (requestedLanguage === "pt" || requestedLanguage === "en") {
     window.LipexI18n?.setLanguage?.(requestedLanguage);
@@ -27,7 +30,7 @@
   function applyCurrency() {
     document.documentElement.dataset.currency = currentCurrency.toLowerCase();
     document.querySelectorAll("[data-currency-current]").forEach((el) => { el.textContent = currentCurrency; });
-    document.querySelectorAll("[data-currency-provider]").forEach((el) => { el.textContent = currentCurrency === "USD" ? "Paddle" : "Mercado Pago"; });
+    document.querySelectorAll("[data-currency-provider]").forEach((el) => { el.textContent = currentCurrency === "USD" ? (usdProvider === "stripe" ? "Stripe" : "Paddle") : "Mercado Pago"; });
     document.querySelectorAll("[data-currency-option]").forEach((button) => {
       const active = String(button.dataset.currencyOption || "").toUpperCase() === currentCurrency;
       button.classList.toggle("active", active); button.setAttribute("aria-checked", active ? "true" : "false");
@@ -83,7 +86,7 @@
     if (!event.target.closest?.(".currency-wrap")) closeMenus();
   });
   window.addEventListener("lipex:siteconfigapplied", applyCurrency);
-  window.LipexCurrency = { getCurrency: () => currentCurrency, setCurrency, apply: applyCurrency };
+  window.LipexCurrency = { getCurrency: () => currentCurrency, getUsdProvider: () => usdProvider, setCurrency, apply: applyCurrency };
   applyCurrency();
 
   const modal = document.getElementById("first-visit-language");
