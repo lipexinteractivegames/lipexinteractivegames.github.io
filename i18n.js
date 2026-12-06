@@ -363,7 +363,7 @@
     "O Paddle confirmou o checkout. A licença é liberada automaticamente pelo servidor após o webhook de pagamento. Atualize o LipeX Launcher em alguns instantes.": "Paddle confirmed the checkout. The license is enabled automatically by the server after the payment webhook. Refresh the LipeX Launcher in a few moments.",
     "Pagamento concluído. A licença será liberada automaticamente no launcher.": "Payment completed. The license will be enabled automatically in the launcher.",
     "O Paddle não retornou uma transação válida.": "Paddle did not return a valid transaction.",
-    "Clean a Slime Simulator": "Clean a Slime Simulator",
+    "Clean the Slime": "Clean the Slime",
     "SIMULAÇÃO 3D": "3D SIMULATION",
     "V1": "V1",
     "Limpe 1 milhão de slime de um supermercado enquanto os presentes da LIVE ajudam ou atrapalham.": "Clean 1 million slime from a supermarket while LIVE gifts help you or get in your way.",
@@ -380,7 +380,7 @@
   const TITLES = {
     "LipeX Interactive Games": "LipeX Interactive Games",
     "Messi vs Ronaldo | LipeX Interactive Games": "Messi vs Ronaldo | LipeX Interactive Games",
-    "Clean a Slime Simulator | LipeX Interactive Games": "Clean a Slime Simulator | LipeX Interactive Games",
+    "Clean the Slime | LipeX Interactive Games": "Clean the Slime | LipeX Interactive Games",
     "Android vs iPhone | LipeX Interactive Games": "Android vs iPhone | LipeX Interactive Games",
     "Termos de Uso — LipeX Interactive": "Terms of Use — LipeX Interactive",
     "Política de Privacidade — LipeX Interactive": "Privacy Policy — LipeX Interactive",
