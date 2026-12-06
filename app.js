@@ -1011,15 +1011,10 @@
         text: tr("O Paddle confirmou o checkout. A licença é liberada automaticamente pelo servidor após o webhook de pagamento. Atualize o LipeX Launcher em alguns instantes."),
         type: "success"
       },
-      stripe_success: {
+      hotmart_success: {
         title: tr("Pagamento concluído"),
-        text: tr("A Stripe confirmou o pagamento. A licença é liberada automaticamente pelo servidor em alguns instantes. Atualize o LipeX Launcher."),
+        text: tr("A Hotmart confirmou o pagamento. O jogo é adicionado à sua conta LipeX automaticamente em alguns instantes. Abra a Minha Biblioteca no launcher da LipeX Interactive Games."),
         type: "success"
-      },
-      stripe_cancel: {
-        title: tr("Pagamento não concluído"),
-        text: tr("O pagamento foi cancelado. Você pode tentar novamente quando quiser."),
-        type: "error"
       },
       paddle_pass_success: {
         title: tr("LipeX Pass assinado"),
@@ -1428,10 +1423,10 @@
       try {
         const selectedCurrency = window.LipexCurrency?.getCurrency?.() || "BRL";
         const usdProvider = window.LipexCurrency?.getUsdProvider?.() || "paddle";
-        const isStripe = selectedCurrency === "USD" && usdProvider === "stripe";
-        const isPaddle = selectedCurrency === "USD" && !isStripe;
-        const checkoutFunction = isStripe
-          ? "create-checkout-stripe-prod"
+        const isHotmart = selectedCurrency === "USD" && usdProvider === "hotmart";
+        const isPaddle = selectedCurrency === "USD" && !isHotmart;
+        const checkoutFunction = isHotmart
+          ? "create-checkout-hotmart"
           : isPaddle
           ? (paddleCheckoutMode() === "production" ? "create-checkout-paddle-prod" : "create-checkout-paddle")
           : "create-checkout-prod";

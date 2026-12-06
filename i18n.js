@@ -380,9 +380,9 @@
     "Presentes adicionam ou removem slime: chuva, balão, dilúvio, meteoros, buraco negro": "Gifts add or remove slime: rain, balloon, flood, meteors, black hole",
     "Roleta de ferramentas, prisão e MVPs da LIVE no fim de cada rodada": "Tool roulette, jail and LIVE MVPs at the end of each round",
     "Posso comprar de fora do Brasil?": "Can I buy from outside Brazil?",
-    "Sim. Escolha USD ao lado do preço para pagar em dólar com cartão internacional (checkout seguro da Stripe). Também é possível pagar em reais (BRL) pelo Mercado Pago.": "Yes. Choose USD next to the price to pay in US dollars with any international card (secure checkout by Stripe). You can also pay in Brazilian reais (BRL) via Mercado Pago.",
+    "Sim. Escolha USD ao lado do preço para pagar em dólar com cartão internacional (checkout seguro da Hotmart). Também é possível pagar em reais (BRL) pelo Mercado Pago.": "Yes. Choose USD next to the price to pay in US dollars with any international card (secure checkout by Hotmart). You can also pay in Brazilian reais (BRL) via Mercado Pago.",
     "Pagamento concluído": "Payment completed",
-    "A Stripe confirmou o pagamento. A licença é liberada automaticamente pelo servidor em alguns instantes. Atualize o LipeX Launcher.": "Stripe confirmed your payment. The license is released automatically by the server in a few moments. Refresh the LipeX Launcher.",
+    "A Hotmart confirmou o pagamento. O jogo é adicionado à sua conta LipeX automaticamente em alguns instantes. Abra a Minha Biblioteca no launcher da LipeX Interactive Games.": "Hotmart confirmed your payment. The game is added to your LipeX account automatically in a few moments. Open My Library in the LipeX Interactive Games launcher.",
     "O pagamento foi cancelado. Você pode tentar novamente quando quiser.": "The payment was cancelled. You can try again whenever you want.",
   };
 
