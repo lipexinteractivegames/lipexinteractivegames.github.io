@@ -22,4 +22,4 @@ Site estático para GitHub Pages com autenticação Supabase e checkout Mercado 
 5. Salve e aguarde o deploy.
 
 URL:
-https://lipex-interactive.github.io/lipex-interactive-site/
+https://lipexinteractivegames.github.io/
