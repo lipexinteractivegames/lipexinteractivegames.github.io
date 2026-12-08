@@ -243,6 +243,13 @@
       if (isForgot) passwordInput.value = "";
     }
     if (forgotPasswordButton) forgotPasswordButton.hidden = mode !== "login";
+    // Login: "Ainda não tem conta? Criar conta" fica na linha da senha, ao lado de "Esqueci minha senha"
+    const switchRow = authSwitch?.closest(".auth-switch-row");
+    const forgotRow = forgotPasswordButton?.closest(".forgot-password-row");
+    if (switchRow && forgotRow) {
+      if (mode === "login") { if (switchRow.parentElement !== forgotRow) forgotRow.prepend(switchRow); switchRow.classList.add("inline-switch"); }
+      else if (switchRow.classList.contains("inline-switch")) { switchRow.classList.remove("inline-switch"); document.querySelector("#auth-form")?.after(switchRow); }
+    }
     if(authRegisterFields) authRegisterFields.hidden = mode !== "register";
     if(authConfirmPassword) authConfirmPassword.required = mode === "register";
 

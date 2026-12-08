@@ -27,12 +27,11 @@
     'hub.item4_title': '#inicio .hub-links a:nth-child(4) strong',
     'hub.item4_desc': '#inicio .hub-links a:nth-child(4) small',
     'resources.label': '#recursos .section-label',
-    'resources.card1_title': '#recursos .feature-card:nth-child(1) h3',
-    'resources.card1_desc': '#recursos .feature-card:nth-child(1) p',
-    'resources.card2_title': '#recursos .feature-card:nth-child(2) h3',
-    'resources.card2_desc': '#recursos .feature-card:nth-child(2) p',
-    'resources.card3_title': '#recursos .feature-card:nth-child(3) h3',
-    'resources.card3_desc': '#recursos .feature-card:nth-child(3) p',
+    // 2026-12-07: "Lives AFK" (card1) saiu; card2/card3 continuam com as mesmas chaves
+    'resources.card2_title': '#recursos .feature-card:nth-child(1) h3',
+    'resources.card2_desc': '#recursos .feature-card:nth-child(1) p',
+    'resources.card3_title': '#recursos .feature-card:nth-child(2) h3',
+    'resources.card3_desc': '#recursos .feature-card:nth-child(2) p',
     'how.eyebrow': '#como-funciona .eyebrow span:last-child',
     'how.title': '#como-funciona .section-heading h2',
     'how.step1_title': '#como-funciona .step:nth-child(1) h3',
@@ -45,7 +44,7 @@
     'how.step4_desc': '#como-funciona .step:nth-child(4) p',
     'catalog.eyebrow': '#jogos .eyebrow span:last-child',
     'catalog.title': '#jogos .section-heading h2',
-    'catalog.description': '#jogos .section-heading > p',
+    'catalog.how_to_buy': '#jogos .section-heading > p.how-to-buy',
     'pass.eyebrow': '#lipex-pass .lipex-pass-heading .eyebrow span:last-child',
     'pass.title': '#lipex-pass .lipex-pass-heading h2',
     'pass.description': '#lipex-pass .lipex-pass-heading > p',
@@ -157,6 +156,13 @@
     next.global = next.global && typeof next.global === 'object' ? next.global : {};
     next.layout = next.layout && typeof next.layout === 'object' ? next.layout : {};
     next.layout.section_order = Array.isArray(next.layout.section_order) ? next.layout.section_order : [];
+    if (!next.layout.order_v2) {
+      const o = next.layout.section_order.filter(id => id !== 'jogos');
+      const at = o.indexOf('inicio');
+      o.splice(at >= 0 ? at + 1 : 0, 0, 'jogos');
+      next.layout.section_order = o;
+      next.layout.order_v2 = true;
+    }
     for (const id of ['inicio','recursos','como-funciona','jogos','lipex-pass','comunidade','faq']) if (!next.layout.section_order.includes(id)) {
       if (id === 'lipex-pass') {
         const games = next.layout.section_order.indexOf('jogos');
@@ -223,7 +229,8 @@
   function applyButtons() {
     for (const [key, def] of Object.entries(BUTTONS)) {
       const el = query(def.selector); if (!el) continue;
-      const href = String(config?.links?.[def.linkKey] || '').trim(); if (href) el.setAttribute('href', href);
+      // Baixar Launcher: o link do HTML é atualizado a cada versão; um link salvo no editor (ex.: 0.1.24) não pode sobrescrevê-lo
+      const href = def.linkKey === 'hero_launcher' ? '' : String(config?.links?.[def.linkKey] || '').trim(); if (href) el.setAttribute('href', href);
       const style = config?.button_styles?.[key] || {};
       el.classList.remove('lipex-btn-small','lipex-btn-medium','lipex-btn-large');
       el.classList.add(style.size === 'small' ? 'lipex-btn-small' : style.size === 'large' ? 'lipex-btn-large' : 'lipex-btn-medium');
@@ -238,6 +245,9 @@
     if (!Number.isFinite(amount)) return '';
     return new Intl.NumberFormat(lang() === 'en' ? 'en-US' : 'pt-BR', { style:'currency', currency }).format(amount);
   }
+
+  // Jogos com selo "Novo Jogo" (some sozinho depois da data)
+  const NEW_GAMES = { 'clean-a-slime-simulator': '2027-02-28' };
 
   function applyCatalog() {
     const items = Array.isArray(config?.catalog_items) ? config.catalog_items.filter(item => item?.enabled !== false) : null;
@@ -259,7 +269,13 @@
       card.dataset.lipexVisualKind = 'game';
       if (item.product_page) card.dataset.productPage = String(item.product_page);
       const image = card.querySelector('.game-media img'); if (image && item.image) { image.src=String(item.image); image.alt=name; }
-      const v = card.querySelector('.game-version'); if (v) v.textContent=version;
+      const v = card.querySelector('.game-version');
+      if (v) {
+        const isNew = NEW_GAMES[item.product_slug] && Date.now() < Date.parse(NEW_GAMES[item.product_slug] + 'T23:59:59-03:00');
+        v.classList.toggle('new-game-badge', !!isNew);
+        v.textContent = isNew ? (lang() === 'en' ? 'New Game' : 'Novo Jogo') : version;
+        v.dataset.i18n = isNew ? 'Novo Jogo' : version;
+      }
       const play = card.querySelector('.media-play'); if (play && item.gameplay_url) play.href=String(item.gameplay_url);
       const tags = card.querySelectorAll('.game-topline span'); if(tags[0])tags[0].textContent=tag1;if(tags[1])tags[1].textContent=tag2;
       const title = card.querySelector('.game-content h3'); if(title)title.textContent=name; card.setAttribute('aria-label', name);

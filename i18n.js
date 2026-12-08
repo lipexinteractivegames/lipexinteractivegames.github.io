@@ -372,6 +372,8 @@
     "Clean the Slime": "Clean the Slime",
     "SIMULAÇÃO 3D": "3D SIMULATION",
     "V1": "V1",
+    "Novo Jogo": "New Game",
+    "Escolha o jogo, entre na sua conta e finalize a compra. Ele aparece automaticamente na sua biblioteca dentro do launcher da LipeX Interactive Games.": "Choose the game, sign in to your account and complete the purchase. It shows up automatically in your library inside the LipeX Interactive Games launcher.",
     "Limpe 1 milhão de slime de um supermercado enquanto os presentes da LIVE ajudam ou atrapalham.": "Clean 1 million slime from a supermarket while LIVE gifts help you or get in your way.",
     "Simulador 3D em primeira pessoa: limpe 1 milhão de slime de um supermercado com rodo, lavadora, robô e esponja enquanto os presentes da LIVE jogam mini chuvas, balões gigantes e dilúvios — ou mandam ajudantes, meteoros e buracos negros para limpar.": "First-person 3D simulator: clean 1 million slime from a supermarket with a squeegee, pressure washer, robot and sponge while LIVE gifts drop mini rains, giant balloons and floods — or send helpers, meteors and black holes to clean.",
     "O público decide se ajuda ou atrapalha: cada presente adiciona ou remove slime, e a contagem na tela mostra quem está ganhando.": "The audience decides whether to help or get in the way: every gift adds or removes slime, and the on-screen counter shows who is winning.",

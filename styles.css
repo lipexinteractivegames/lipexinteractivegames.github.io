@@ -1618,3 +1618,33 @@ html.usd-off .currency-wrap{display:none!important}
 
 .buy-unavailable{display:inline-flex;align-items:center;justify-content:center;opacity:.55;cursor:not-allowed;background:#2a3140!important;color:#c9d1dc!important;box-shadow:none!important;pointer-events:none}
 .product-price-box:has(.buy-unavailable) .intl-pay-note,.product-price-box:has(.buy-unavailable) .product-note,.product-price-box:has(.buy-unavailable) .usd-approx{display:none!important}
+
+/* ===== 2026-12-07: experiência de compra ===== */
+/* Recursos com 2 cartões (Lives AFK saiu) */
+.feature-grid-two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:720px){.feature-grid-two{grid-template-columns:1fr}}
+/* Topo mais curto: os jogos aparecem cortados embaixo, mostrando que a página continua */
+@media(min-width:1101px){.hero{min-height:0;padding-top:14px;padding-bottom:10px}#jogos.section{padding-top:14px}#jogos .section-heading{margin-bottom:24px}}
+@media(min-width:1101px){#jogos .split-heading{grid-template-columns:1fr 380px;gap:40px}#jogos .section-heading h2{font-size:clamp(34px,2.6vw,44px);max-width:none;white-space:nowrap}}
+/* Como comprar (no lugar de "Clique em um card...") */
+.split-heading>p.how-to-buy{color:#e8eef6;font-weight:700}
+/* Selo "Novo Jogo" (mesmo do launcher) */
+.new-game-badge{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:5px;padding:6px 11px 6px 9px!important;border:0!important;border-radius:8px!important;background:linear-gradient(90deg,#ffd000,#fff27a,#ffb800,#fff27a,#ffd000)!important;background-size:300% 100%!important;color:#1a1300!important;font-size:10px!important;font-weight:1000!important;letter-spacing:.1em!important;text-transform:uppercase;line-height:1;box-shadow:0 0 0 2px rgba(255,255,255,.8),0 0 16px rgba(255,208,0,.7),0 0 34px rgba(255,184,0,.4);animation:newGameFlow 3s linear infinite,newGamePop 1.6s ease-in-out infinite;white-space:nowrap;backdrop-filter:none!important}
+.new-game-badge:before{content:"\2605";font-size:11px;letter-spacing:0;color:#1a1300}
+.new-game-badge:after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:rotate(20deg);animation:newGameShine 2.2s ease-in-out infinite}
+.game-version.new-game-badge{position:absolute!important;transform-origin:left center}
+@keyframes newGameFlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@keyframes newGamePop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes newGameShine{0%{left:-60%}55%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.new-game-badge,.new-game-badge:after{animation:none}}
+/* Botões Comprar verdes (cartão e página do jogo) */
+.buy-button{background:linear-gradient(90deg,#16a34a,#22c55e)!important;box-shadow:0 9px 28px rgba(34,197,94,.25)!important}
+.buy-button:hover{background:linear-gradient(90deg,#15803d,#16a34a)!important}
+/* Textos de confiança em destaque (branco e negrito) */
+.product-note span,.product-price-box span.product-bound-note{color:#fff!important;font-weight:800!important}
+.product-note{font-size:11px}
+.launcher-windows-note p{color:#fff;font-weight:700}
+/* Login: "Ainda não tem conta? Criar conta" na linha da senha, ao lado de "Esqueci minha senha" */
+.forgot-password-row{justify-content:space-between;align-items:center;gap:10px}
+.auth-switch-row.inline-switch{margin:0;justify-content:flex-start;font-size:10px}
+.auth-switch-row.inline-switch button{font-size:10px;padding:0}
