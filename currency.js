@@ -10,7 +10,7 @@
   const usdProvider = HOTMART_USD_ENABLED ? "hotmart" : ["sandbox", "production"].includes(String(window.LIPEX_CONFIG?.PADDLE_CHECKOUT_MODE || "").toLowerCase()) ? "paddle" : "";
   const usdEnabled = Boolean(usdProvider);
   document.documentElement.classList.toggle("usd-off", !usdEnabled);
-  let currentCurrency = !usdEnabled ? "BRL" : requestedCurrency === "USD" ? "USD" : requestedCurrency === "BRL" ? "BRL" : (localStorage.getItem(STORAGE_KEY) ? (localStorage.getItem(STORAGE_KEY) === "USD" ? "USD" : "BRL") : (String(window.LipexI18n?.getLanguage?.() || "").startsWith("en") ? "USD" : "BRL"));
+  let currentCurrency = !usdEnabled ? "BRL" : requestedCurrency === "USD" ? "USD" : requestedCurrency === "BRL" ? "BRL" : (localStorage.getItem(STORAGE_KEY) ? (localStorage.getItem(STORAGE_KEY) === "USD" ? "USD" : "BRL") : (String(requestedLanguage || window.LipexI18n?.getLanguage?.() || "").startsWith("en") ? "USD" : "BRL"));
 
   if (requestedLanguage === "pt" || requestedLanguage === "en") {
     window.LipexI18n?.setLanguage?.(requestedLanguage);
@@ -66,7 +66,15 @@
       tag.title = "Approximate value in US dollars at today's exchange rate. You are charged in BRL; your bank sets the final amount.";
     });
   }
-  window.addEventListener("lipex:languagechange", applyApprox);
+  // Sem moeda escolhida pela pessoa, a moeda acompanha o idioma (português = real, inglês = dólar).
+  window.addEventListener("lipex:languagechange", (event) => {
+    const lang = String(event?.detail?.language || window.LipexI18n?.getLanguage?.() || "");
+    if (usdEnabled && !requestedCurrency && !localStorage.getItem(STORAGE_KEY)) {
+      const wanted = lang.startsWith("en") ? "USD" : "BRL";
+      if (wanted !== currentCurrency) { setCurrency(wanted, false); return; }
+    }
+    applyApprox();
+  });
 
   function setCurrency(currency, persist = true) {
     currentCurrency = usdEnabled && String(currency).toUpperCase() === "USD" ? "USD" : "BRL";
