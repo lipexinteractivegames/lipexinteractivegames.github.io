@@ -218,6 +218,16 @@
 
   captureDirectCheckoutRequest();
 
+  // ?auth=signup (link do Discord "Criar conta LipeX"): abre a criação de conta.
+  (function captureAuthRequest() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("auth") !== "signup") return;
+    params.delete("auth");
+    const q = params.toString();
+    window.history.replaceState({}, "", window.location.pathname + (q ? `?${q}` : "") + window.location.hash);
+    window.setTimeout(() => { if (!currentUser) openAuth("register"); }, 700);
+  })();
+
   function showToast(message, type = "info") {
     if (!toast) return;
     toast.textContent = message;
@@ -976,6 +986,8 @@
   function showPaymentReturnMessage() {
     const params = new URLSearchParams(window.location.search);
     const payment = params.get("payment");
+    // Compra de jogo aprovada: leva direto para o tutorial (primeiros passos).
+    if (payment === "success") { window.location.replace("primeiros-passos.html?payment=success"); return; }
     if (!payment || !paymentBanner) return;
 
     const messages = {
