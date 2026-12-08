@@ -1,66 +1,115 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Primeiros passos — Clean the Slime | LipeX Interactive</title><meta name="description" content="Como instalar o launcher, abrir o Clean the Slime e ligar a sua live do TikTok."/><link href="styles.css?v=20261208-tutorial" rel="stylesheet"/>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Primeiros passos — Clean the Slime | LipeX Interactive</title><meta name="description" content="Como instalar o launcher, abrir o Clean the Slime e configurar a sua live do TikTok."/><link href="styles.css?v=20261208-tutorial" rel="stylesheet"/>
 <style>
-.guide{max-width:880px}
+.guide{max-width:920px}
+.guide .lead{font-size:17px;margin:6px 0 4px}
 .paid-banner{display:none;margin:18px 0 6px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(34,197,94,.06));border:1px solid rgba(34,197,94,.45);color:#fff}
 .paid-banner.show{display:block}
 .paid-banner strong{display:block;font-size:18px;margin-bottom:4px}
-.steps{list-style:none;padding:0;margin:18px 0;counter-reset:step;display:grid;gap:14px}
-.steps>li{position:relative;padding:16px 18px 16px 62px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
-.steps>li:before{counter-increment:step;content:counter(step);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#22c55e;color:#04140a}
-.steps h3{margin:0 0 6px;font-size:17px}
-.steps p{margin:4px 0}
-.kbd{display:inline-block;min-width:22px;padding:2px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);font:700 13px/1.4 ui-monospace,Consolas,monospace;text-align:center}
-.table-wrap{overflow-x:auto}
-.guide table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:15px}
-.guide th,.guide td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.09);text-align:left;vertical-align:top}
-.guide th{color:#9fb3c8;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-.tip{padding:12px 16px;border-left:4px solid #ffd000;background:rgba(255,208,0,.08);border-radius:8px;margin:14px 0}
-.guide details{padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);margin:10px 0}
-.guide summary{cursor:pointer;font-weight:800}
-.guide .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.guide .toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.guide .toc a{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:14px;text-decoration:none}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.toc a{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:14px;font-weight:700;color:#e8eef5;text-decoration:none}
+.toc a:hover{border-color:#20bdf5;color:#fff}
+
+/* etapas em fluxograma */
+.stage{margin:38px 0 10px;display:flex;align-items:center;gap:14px}
+.stage-badge{flex:0 0 auto;padding:6px 12px;border-radius:999px;background:#20bdf5;color:#021018;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.stage h2{margin:0;font-size:26px;line-height:1.2}
+.flow{display:flex;flex-direction:column;margin:18px 0 6px}
+.flow-step{position:relative;display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start}
+.flow-num{position:relative;z-index:1;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#04140a;background:linear-gradient(135deg,#22c55e,#7cd23a);box-shadow:0 0 0 6px rgba(34,197,94,.14)}
+.flow-step:not(:last-child)::before{content:"";position:absolute;left:25px;top:52px;bottom:-22px;width:2px;background:linear-gradient(#22c55e,rgba(34,197,94,.25))}
+.flow-step:not(:last-child)::after{content:"";position:absolute;left:20px;bottom:-22px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid rgba(34,197,94,.6)}
+.flow-card{margin-bottom:22px;padding:18px 20px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1)}
+.flow-step:last-child .flow-card{margin-bottom:0}
+.flow-card h3{margin:2px 0 8px;font-size:19px;color:#fff}
+.flow-card p{margin:6px 0;color:#c4ceda;line-height:1.6}
+.flow-card b{color:#fff}
+.flow-card .note{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 14px;border-radius:10px;background:rgba(32,189,245,.09);border:1px solid rgba(32,189,245,.3);color:#dbeefa;font-size:15px}
+.flow-card .note.ok{background:rgba(34,197,94,.09);border-color:rgba(34,197,94,.35);color:#dcfce7}
+.flow-card .btn{margin-top:10px}
+.ui{display:inline-block;padding:1px 8px;border-radius:6px;background:rgba(32,189,245,.14);border:1px solid rgba(32,189,245,.35);color:#bfeaff;font-weight:800;font-size:.92em;white-space:nowrap}
+.kbd{display:inline-block;min-width:22px;padding:2px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);font:700 13px/1.4 ui-monospace,Consolas,monospace;text-align:center;color:#fff}
+.finish{display:flex;gap:14px;align-items:center;margin:26px 0 6px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,rgba(34,197,94,.2),rgba(32,189,245,.12));border:1px solid rgba(34,197,94,.45)}
+.finish .big{font-size:30px}
+.finish strong{display:block;color:#fff;font-size:18px}
+.finish span{color:#d6f5e0}
+
+/* tabelas */
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.09);margin:14px 0 8px}
+.guide table{width:100%;border-collapse:collapse;font-size:15px}
+.guide th,.guide td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top}
+.guide tr:last-child td{border-bottom:0}
+.guide th{background:rgba(255,255,255,.04);color:#9fb3c8;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.guide td:first-child{white-space:nowrap;color:#fff;font-weight:700}
+.tag-add{color:#f87171;font-weight:800}
+.tag-rem{color:#4ade80;font-weight:800}
+
+/* ajuda */
+.help{margin:40px 0 0;padding:24px;border-radius:18px;background:linear-gradient(135deg,rgba(88,101,242,.22),rgba(88,101,242,.06));border:1px solid rgba(88,101,242,.5);text-align:center}
+.help h2{margin:0 0 8px}
+.help p{margin:0 auto 16px;max-width:560px;color:#d5d9ff}
+.btn-discord{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;background:#5865f2;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(88,101,242,.35)}
+.btn-discord:hover{background:#4752c4}
+.btn-discord svg{width:24px;height:24px;fill:#fff}
+@media(max-width:600px){.flow-step{grid-template-columns:40px 1fr;gap:12px}.flow-num{width:40px;height:40px;font-size:17px}.flow-step:not(:last-child)::before{left:19px;top:40px}.flow-step:not(:last-child)::after{left:14px}.stage h2{font-size:21px}.guide td:first-child{white-space:normal}}
 </style></head>
 <body data-title-pt="Primeiros passos — Clean the Slime | LipeX Interactive"><main class="legal guide"><div class="legal-toolbar"><a class="back" href="index.html">← Voltar ao LipeX Interactive</a></div>
 <span class="eyebrow">CLEAN THE SLIME</span><h1>Primeiros passos</h1>
 <div class="paid-banner" id="paid-banner"><strong>✅ Pagamento recebido! Obrigado pela compra.</strong>Assim que o Mercado Pago confirmar (no Pix leva segundos), o jogo aparece sozinho na sua biblioteca do launcher. Siga os passos abaixo.</div>
-<p>Em 5 minutos você instala, abre o jogo e liga a sua live. Se travar em algum passo, chame a gente no Discord.</p>
-<nav class="toc"><a href="#instalar">1. Instalar</a><a href="#jogar">2. Jogar</a><a href="#live">3. Ligar a live</a><a href="#presentes">Presentes</a><a href="#controles">Controles</a><a href="#duvidas">Dúvidas</a></nav>
+<p class="lead">Siga as duas etapas abaixo, na ordem. Em poucos minutos o jogo está pronto para a sua live.</p>
+<nav class="toc"><a href="#instalar">1. Instalar o launcher</a><a href="#configurar">2. Abrir o jogo e configurar</a><a href="#presentes">O que acontece no jogo</a><a href="#controles">Controles</a><a href="#ajuda">Ajuda</a></nav>
 
-<h2 id="instalar">1. Instale o launcher da LipeX</h2>
-<ol class="steps">
-<li><h3>Baixe o launcher</h3><p>Ele é o programa que abre os jogos e conecta na sua live. Windows 10 ou 11 (64 bits).</p><div class="cta-row"><a class="btn btn-primary" id="download-launcher" href="index.html#inicio" rel="noopener">⬇️ Baixar launcher</a></div></li>
-<li><h3>Passe pelo aviso do Windows</h3><p>Se aparecer <b>"O Windows protegeu o computador"</b>, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. É normal para jogos de estúdios independentes.</p></li>
-<li><h3>Entre com a mesma conta da compra</h3><p>Use o <b>e-mail ou nome de usuário</b> e a senha da conta LipeX em que você comprou. O launcher se atualiza sozinho e você continua conectado.</p></li>
-</ol>
+<div class="stage" id="instalar"><span class="stage-badge">Etapa 1</span><h2>Instale o launcher da LipeX</h2></div>
+<div class="flow">
+  <div class="flow-step"><div class="flow-num">1</div><div class="flow-card">
+    <h3>Baixe o launcher</h3>
+    <p>O launcher é o programa que abre os jogos e conecta na sua live. Funciona no Windows 10 ou 11 (64 bits).</p>
+    <a class="btn btn-primary" id="download-launcher" href="index.html#inicio" rel="noopener">Baixar launcher</a>
+  </div></div>
+  <div class="flow-step"><div class="flow-num">2</div><div class="flow-card">
+    <h3>Passe pelo aviso do Windows</h3>
+    <p>Se aparecer <b>"O Windows protegeu o computador"</b>, clique em <span class="ui">Mais informações</span> e depois em <span class="ui">Executar assim mesmo</span>.</p>
+    <div class="note ok">🛡️ <span>Ainda não possuímos a assinatura oficial do Windows, mas fique tranquilo: você está seguro.</span></div>
+  </div></div>
+  <div class="flow-step"><div class="flow-num">3</div><div class="flow-card">
+    <h3>Entre com a mesma conta da compra</h3>
+    <p>Use o <b>e-mail ou nome de usuário</b> e a <b>senha</b> da sua conta LipeX em que você efetuou a compra. O jogo estará na sua <b>Biblioteca</b>.</p>
+  </div></div>
+</div>
 
-<h2 id="jogar">2. Abra o jogo</h2>
-<ol class="steps">
-<li><h3>Vá em Biblioteca</h3><p>O <b>Clean the Slime</b> já está lá. Clique em <b>BAIXAR</b> (só na primeira vez) e depois em <b>JOGAR</b>.</p></li>
-<li><h3>Ajuste os gráficos</h3><p>Aperte <span class="kbd">Esc</span> e abra as opções. Se o PC for mais fraco, diminua a <b>Distância de renderização</b> e a qualidade: o jogo fica bem mais leve.</p></li>
-</ol>
-<p class="tip">💡 A licença é permanente e fica presa à sua conta. Vai trocar de PC? É só entrar no launcher do PC novo com a mesma conta.</p>
+<div class="stage" id="configurar"><span class="stage-badge">Etapa 2</span><h2>Abra o jogo e configure o Live Studio</h2></div>
+<div class="flow">
+  <div class="flow-step"><div class="flow-num">1</div><div class="flow-card">
+    <h3>Vá em Biblioteca</h3>
+    <p>O <b>Clean the Slime</b> está lá. Clique em <span class="ui">BAIXAR</span> e depois em <span class="ui">JOGAR</span>.</p>
+  </div></div>
+  <div class="flow-step"><div class="flow-num">2</div><div class="flow-card">
+    <h3>Abra o Live Studio no launcher</h3>
+    <p>No menu da esquerda, clique em <span class="ui">Live Studio</span> e digite o <b>@ da sua conta do TikTok</b> que você vai usar nas lives.</p>
+    <div class="note">✅ <span>Deixe marcada a opção <b>Detectar e conectar automaticamente</b> (recomendado).</span></div>
+  </div></div>
+  <div class="flow-step"><div class="flow-num">3</div><div class="flow-card">
+    <h3>Escolha o que cada presente faz</h3>
+    <p>As ações já vêm <b>pré-configuradas</b>. Para adicionar uma ação, clique em <span class="ui">+ ADICIONAR AÇÃO</span>, escolha qual vai ser o <b>gatilho</b> para ativá-la (um presente, seguir, curtidas…) e depois selecione a <b>ação que você quer no jogo</b>.</p>
+    <p>Você também pode criar vários perfis de configurações diferentes clicando em <span class="ui">NOVO</span> no <b>Perfil de configuração</b>.</p>
+  </div></div>
+  <div class="flow-step"><div class="flow-num">4</div><div class="flow-card">
+    <h3>Inicie a sua live no TikTok</h3>
+    <p>Agora é só começar a live na <b>mesma conta</b> em que você colocou o @ no Live Studio do nosso launcher.</p>
+  </div></div>
+</div>
+<div class="finish"><span class="big">🎉</span><div><strong>Pronto!</strong><span>Os presentes da sua live viram eventos no jogo na hora.</span></div></div>
 
-<h2 id="live">3. Ligue a sua live do TikTok</h2>
-<ol class="steps">
-<li><h3>Abra a live no TikTok primeiro</h3><p>Pode ser pelo TikTok LIVE Studio ou pelo celular. O jogo só recebe presentes quando a live está <b>no ar</b>.</p></li>
-<li><h3>Abra o Live Studio no launcher</h3><p>No menu da esquerda, clique em <b>Live Studio</b>. Digite o <b>@ da conta do TikTok</b> que está ao vivo e clique em <b>CONECTAR À LIVE</b>. Quando aparecer <b>Conectado</b>, está pronto.</p></li>
-<li><h3>Escolha o que cada presente faz</h3><p>Em <b>Gatilhos → ações do jogo</b> você liga cada presente (ou seguir, curtidas) a uma ação. O jogo <b>já vem com uma configuração pronta</b>; mude só se quiser. Use <b>Teste sem mandar presente</b> para ver a ação acontecer.</p></li>
-<li><h3>Abra o jogo e capture a janela</h3><p>Clique em <b>ABRIR JOGO</b> (ou JOGAR na Biblioteca). No TikTok LIVE Studio/OBS, adicione a janela do jogo como fonte. Pronto: os presentes viram eventos na hora!</p></li>
-</ol>
-<p class="tip">💡 Marque <b>Detectar e conectar automaticamente</b> no Live Studio: se a internet cair, o launcher reconecta sozinho.</p>
-
-<h2 id="presentes">O que acontece no jogo</h2>
-<p>O objetivo é limpar <b>1.000.000 de slime</b> do supermercado. Os presentes da live sujam ou limpam:</p>
+<div class="stage" id="presentes"><span class="stage-badge">Jogo</span><h2>O que acontece no jogo</h2></div>
+<p>O objetivo é limpar <b>1.000.000 de slime</b> do supermercado. Os presentes da live <span class="tag-add">sujam</span> ou <span class="tag-rem">limpam</span>:</p>
 <div class="table-wrap"><table>
 <tr><th>Ação</th><th>O que faz</th></tr>
-<tr><td>🌧️ Mini chuva</td><td>+500 de slime (pode seguir você)</td></tr>
-<tr><td>🎈 Balão</td><td>+25 mil de slime, explodindo numa área</td></tr>
-<tr><td>🌊 Dilúvio</td><td>+100 mil de slime com hidrantes</td></tr>
-<tr><td>🤖 Ajudante</td><td>−500: um rodo ou robô ajuda a limpar, com a foto de quem mandou</td></tr>
-<tr><td>☄️ Chuva de meteoros</td><td>−25 mil de slime</td></tr>
-<tr><td>🕳️ Buraco negro</td><td>−100 mil de slime (puxa você e o robô)</td></tr>
+<tr><td>🌧️ Mini chuva</td><td><span class="tag-add">+500</span> de slime</td></tr>
+<tr><td>🎈 Balão</td><td><span class="tag-add">+25 mil</span> de slime, explodindo numa área</td></tr>
+<tr><td>🌊 Dilúvio</td><td><span class="tag-add">+100 mil</span> de slime com hidrantes</td></tr>
+<tr><td>🤖 Ajudante</td><td><span class="tag-rem">−500</span>: um rodo ou robô ajuda a limpar, com a foto de quem mandou</td></tr>
+<tr><td>☄️ Chuva de meteoros</td><td><span class="tag-rem">−25 mil</span> de slime</td></tr>
+<tr><td>🕳️ Buraco negro</td><td><span class="tag-rem">−100 mil</span> de slime</td></tr>
 <tr><td>💥 Reset</td><td>Volta tudo para 1 milhão depois de uma contagem, <b>a não ser que alguém mande o presente de SALVAR RESET</b></td></tr>
 <tr><td>🎰 Roleta</td><td>Sorteia a ferramenta que você vai usar</td></tr>
 <tr><td>🔒 Prisão</td><td>Te prende numa jaula por um tempo. Outros presentes podem <b>tirar segundos</b> ou <b>desprender</b> na hora</td></tr>
@@ -68,7 +117,7 @@
 </table></div>
 <p>Quanto slime cada evento põe ou tira, e quanto tempo dura, você muda no menu do jogo. Zerou? Os <b>MVPs</b> da rodada aparecem na tela: os heróis (quem mais limpou com presentes) e os vilões (quem mais sujou).</p>
 
-<h2 id="controles">Controles</h2>
+<div class="stage" id="controles"><span class="stage-badge">Jogo</span><h2>Controles</h2></div>
 <div class="table-wrap"><table>
 <tr><th>Tecla</th><th>Função</th></tr>
 <tr><td><span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> + mouse</td><td>Andar e olhar</td></tr>
@@ -82,17 +131,11 @@
 <tr><td><span class="kbd">Esc</span> ou <span class="kbd">P</span></td><td>Menu e opções</td></tr>
 </table></div>
 
-<h2 id="duvidas">Dúvidas comuns</h2>
-<details><summary>Paguei e o jogo não apareceu na Biblioteca</summary><p>No Pix a liberação leva segundos; no cartão, até alguns minutos. Confira se entrou no launcher com a <b>mesma conta</b> da compra e clique na Biblioteca de novo. Se passar de 15 minutos, chame a gente no Discord.</p></details>
-<details><summary>Os presentes não fazem nada no jogo</summary><p>Veja se o Live Studio mostra <b>Conectado</b>, se a live está no ar e se o @ é o da conta que está ao vivo. Confira também se o presente está ligado a uma ação em <b>Gatilhos → ações do jogo</b>.</p></details>
-<details><summary>O som do jogo parou</summary><p>Aperte <span class="kbd">F8</span>. Isso reinicia o áudio sem fechar o jogo.</p></details>
-<details><summary>O jogo está pesado</summary><p>Diminua a <b>Distância de renderização</b> e a qualidade gráfica no menu. Feche outros programas pesados durante a live.</p></details>
-<details><summary>Troquei de computador</summary><p>Instale o launcher no PC novo e entre com a mesma conta. Se pedir para liberar o PC, gerencie os computadores em Configurações no launcher ou fale com a gente.</p></details>
-<details><summary>Quero o reembolso</summary><p>Você pode cancelar em até 7 dias. Veja a <a href="reembolso.html">política de reembolso</a>.</p></details>
-
-<h2>Precisa de ajuda?</h2>
-<p>Abra um ticket no nosso Discord. Quem comprou também ganha acesso ao canal exclusivo de clientes, com dicas e novidades.</p>
-<div class="cta-row"><a class="btn btn-primary" href="https://discord.gg/4PfwRkg7R7" rel="noopener noreferrer" target="_blank">Entrar no Discord da LipeX</a></div>
+<section class="help" id="ajuda">
+  <h2>Precisa de ajuda?</h2>
+  <p>Abra um ticket no nosso Discord. Quem comprou também ganha acesso ao canal exclusivo de clientes, com dicas e novidades.</p>
+  <a class="btn-discord" href="https://discord.gg/4PfwRkg7R7" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.37-.44.86-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.29 1.23-1.99a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.78 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>Entrar no Discord da LipeX Interactive Games</a>
+</section>
 </main>
 <script>
 (function () {
