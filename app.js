@@ -987,7 +987,11 @@
     const params = new URLSearchParams(window.location.search);
     const payment = params.get("payment");
     // Compra de jogo aprovada: leva direto para o tutorial (primeiros passos).
-    if (payment === "success") { window.location.replace("primeiros-passos.html?payment=success"); return; }
+    if (payment === "success" || payment === "hotmart_success") {
+      const lang = String(window.LipexI18n?.getLanguage?.() || "").startsWith("en") ? "en" : "pt";
+      window.location.replace(`primeiros-passos.html?payment=${payment}&lang=${lang}`);
+      return;
+    }
     if (!payment || !paymentBanner) return;
 
     const messages = {
