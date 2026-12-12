@@ -45,30 +45,10 @@
     });
     applyApprox();
   }
-  // Valor aproximado em dólar (só no site em inglês, cobrança continua em BRL).
-  // Cotação do Banco Central Europeu via Frankfurter (sem chave), guardada por 12 h; sem cotação = não mostra nada.
-  const RATE_KEY = "lipex_site_brl_usd_rate";
-  let usdRate = null;
-  try { const saved = JSON.parse(localStorage.getItem(RATE_KEY) || "null"); if (Number(saved?.rate) > 0) usdRate = Number(saved.rate); if (!(Date.now() - Number(saved?.at) < 12 * 3600e3)) loadRate(); } catch { loadRate(); }
-  function loadRate() {
-    fetch("https://api.frankfurter.dev/v1/latest?from=BRL&to=USD").then((r) => r.ok ? r.json() : null).then((data) => {
-      const rate = Number(data?.rates?.USD);
-      if (!(rate > 0)) return;
-      usdRate = rate; localStorage.setItem(RATE_KEY, JSON.stringify({ rate, at: Date.now() })); applyApprox();
-    }).catch(() => {});
-  }
+  // Sem valor aproximado em dólar (pedido do dono): o preço aparece só na moeda escolhida.
+  try { localStorage.removeItem("lipex_site_brl_usd_rate"); } catch {}
   function applyApprox() {
-    const english = (window.LipexI18n?.getLanguage?.() || document.documentElement.lang || "").toLowerCase().startsWith("en");
-    document.querySelectorAll("[data-price-brl][data-price-usd]").forEach((el) => {
-      let tag = el.parentElement?.querySelector(":scope > .usd-approx");
-      const brl = Number(el.dataset.priceBrl);
-      const show = english && currentCurrency === "BRL" && usdRate > 0 && brl > 0;
-      if (!show) { if (tag) tag.hidden = true; return; }
-      if (!tag) { tag = document.createElement("span"); tag.className = "usd-approx"; el.insertAdjacentElement("afterend", tag); }
-      tag.hidden = false;
-      tag.textContent = "≈ US$ " + (brl * usdRate).toFixed(2);
-      tag.title = "Approximate value in US dollars at today's exchange rate. You are charged in BRL; your bank sets the final amount.";
-    });
+    document.querySelectorAll(".usd-approx").forEach((tag) => tag.remove());
   }
   // Trocou o idioma: a moeda acompanha (português = real, inglês = dólar).
   window.addEventListener("lipex:languagechange", (event) => {
