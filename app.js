@@ -383,9 +383,36 @@
     if (settingsUsernameInput) settingsUsernameInput.value = username;
   }
 
+  // Programa de divulgadores: ?ref=<convite> fica guardado no navegador e é gravado na conta (função affiliate-site-ref)
+  // assim que a pessoa estiver logada e de novo antes de abrir o pagamento. A 1ª indicação da conta vale para sempre.
+  const AFFILIATE_REF_KEY = "lipex_affiliate_ref";
+  (function captureAffiliateRef() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const ref = String(params.get("ref") || "").trim();
+      if (!/^[A-Za-z0-9-]{2,32}$/.test(ref)) return;
+      if (!localStorage.getItem(AFFILIATE_REF_KEY)) localStorage.setItem(AFFILIATE_REF_KEY, ref);
+      params.delete("ref");
+      const query = params.toString();
+      window.history.replaceState(null, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash);
+    } catch (_) {}
+  })();
+
+  async function submitAffiliateRef(user) {
+    try {
+      const ref = localStorage.getItem(AFFILIATE_REF_KEY);
+      if (!ref || !user?.id) return;
+      const sentKey = AFFILIATE_REF_KEY + "_sent_" + user.id;
+      if (localStorage.getItem(sentKey) === ref) return;
+      const { data, error } = await supabaseClient.functions.invoke("affiliate-site-ref", { body: { ref } });
+      if (!error && data?.ok) localStorage.setItem(sentKey, ref);
+    } catch (_) {}
+  }
+
   function updateAccountUI(user) {
     currentUser = user || null;
     if (currentUser) {
+      submitAffiliateRef(currentUser);
       accountButton.textContent = compactAccountIdentity(currentUser);
       accountButton.classList.add("logged-in");
       accountButton.setAttribute("aria-label", tr("Gerenciar conta"));
@@ -1425,6 +1452,7 @@
       setLoading(button, true, tr("Abrindo checkout..."));
 
       try {
+        await submitAffiliateRef(currentUser);
         const selectedCurrency = window.LipexCurrency?.getCurrency?.() || "BRL";
         const usdProvider = window.LipexCurrency?.getUsdProvider?.() || "paddle";
         const isHotmart = selectedCurrency === "USD" && usdProvider === "hotmart";
