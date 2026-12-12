@@ -10,7 +10,11 @@
   const usdProvider = HOTMART_USD_ENABLED ? "hotmart" : ["sandbox", "production"].includes(String(window.LIPEX_CONFIG?.PADDLE_CHECKOUT_MODE || "").toLowerCase()) ? "paddle" : "";
   const usdEnabled = Boolean(usdProvider);
   document.documentElement.classList.toggle("usd-off", !usdEnabled);
-  let currentCurrency = !usdEnabled ? "BRL" : requestedCurrency === "USD" ? "USD" : requestedCurrency === "BRL" ? "BRL" : (localStorage.getItem(STORAGE_KEY) ? (localStorage.getItem(STORAGE_KEY) === "USD" ? "USD" : "BRL") : (String(requestedLanguage || window.LipexI18n?.getLanguage?.() || "").startsWith("en") ? "USD" : "BRL"));
+  // A moeda segue o idioma: inglês = dólar (Hotmart), português = real (Mercado Pago). A troca manual vale só
+  // enquanto a página está aberta; a escolha antiga salva (que prendia gringos em BRL) é descartada.
+  try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  const currencyForLanguage = (lang) => (usdEnabled && String(lang || "").toLowerCase().startsWith("en") ? "USD" : "BRL");
+  let currentCurrency = !usdEnabled ? "BRL" : requestedCurrency === "USD" ? "USD" : requestedCurrency === "BRL" ? "BRL" : currencyForLanguage(requestedLanguage || window.LipexI18n?.getLanguage?.() || document.documentElement.lang);
 
   if (requestedLanguage === "pt" || requestedLanguage === "en") {
     window.LipexI18n?.setLanguage?.(requestedLanguage);
@@ -66,19 +70,15 @@
       tag.title = "Approximate value in US dollars at today's exchange rate. You are charged in BRL; your bank sets the final amount.";
     });
   }
-  // Sem moeda escolhida pela pessoa, a moeda acompanha o idioma (português = real, inglês = dólar).
+  // Trocou o idioma: a moeda acompanha (português = real, inglês = dólar).
   window.addEventListener("lipex:languagechange", (event) => {
-    const lang = String(event?.detail?.language || window.LipexI18n?.getLanguage?.() || "");
-    if (usdEnabled && !requestedCurrency && !localStorage.getItem(STORAGE_KEY)) {
-      const wanted = lang.startsWith("en") ? "USD" : "BRL";
-      if (wanted !== currentCurrency) { setCurrency(wanted, false); return; }
-    }
+    const wanted = currencyForLanguage(event?.detail?.language || window.LipexI18n?.getLanguage?.() || "");
+    if (wanted !== currentCurrency) { setCurrency(wanted, false); return; }
     applyApprox();
   });
 
-  function setCurrency(currency, persist = true) {
+  function setCurrency(currency) {
     currentCurrency = usdEnabled && String(currency).toUpperCase() === "USD" ? "USD" : "BRL";
-    if (persist) localStorage.setItem(STORAGE_KEY, currentCurrency);
     applyCurrency();
     window.dispatchEvent(new CustomEvent("lipex:currencychange", { detail: { currency: currentCurrency } }));
   }
